@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghana Trending Hub</title>
+
+</head>
+<body>
+<div class="breaking-news">
+    <strong>BREAKING NEWS</strong>
+    <span class="ticker-text">Stay updated with the latest news from Ghana and around the world.</span>
+</div> 
+ 
+<nav class="navbar">
+    <a href="/">Home</a>
+    <a href="/?category=Politics">Politics</a>
+    <a href="/?category=Sports">Sports</a>
+    <a href="/?category=Entertainment">Entertainment</a>
+    <a href="/?category=Technology">Technology</a>
+    </nav>    
+<nav class="navbar">
+    <div class="nav-logo">GHANA TRENDING HUB</div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#news">Latest News</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms and Conditions</a>
+    </div>
+</nav>
+<div class="search-box">
+    <form action="/" method="GET">
+        <input type="text" name="search" placeholder="Search Ghana news...">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<header>
+<div class="logo"><span>GHANA</span> TRENDING HUB</div>
+<p>Everything Trending in Ghana, All in One Place.</p>
+</header>
+
+<nav>
+<a href="/">Home</a>
+<a href="#politics">Politics</a>
+<a href="#entertainment">Entertainment</a>
+<a href="#sports">Sports</a>
+<a href="#technology">Technology</a>
+<a href="#business">Business</a>
+</nav>
+
+<section class="welcome">
+<h1>Welcome to Ghana Trending Hub 🇬🇭</h1>
+<p>Your destination for Ghanaian news, stories and trending topics.</p>
+</section>
+
+<main>
+    <main>
+
+<section class="featured">
+<h2>⭐ Featured News</h2>
+<div class="featured-card">
+
+<img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620"
+alt="Ghana news featured image"
+class="featured-image">
+
+<div class="featured-content">
+<div class="featured-card">
+<div class="featured-content">
+<span>GHANA NEWS</span>
+<h3>Stay Updated With the Latest Stories in Ghana</h3>
+<p>Get the latest updates on politics, entertainment, sports and technology.</p>
+</div>
+</div>
+</section>
+
+<!-- Your existing Trending Categories section stays here -->
+<h2>🔥 Trending Categories</h2>
+
+<div class="categories">
+<div class="card" id="politics">
+<h3>Politics</h3>
+<p>Explore Ghana's latest political discussions.</p>
+</div>
+
+<div class="card" id="entertainment">
+<h3>Entertainment</h3>
+<p>Discover music, celebrities and entertainment.</p>
+</div>
+
+<div class="card" id="sports">
+<h3>Sports</h3>
+<p>Follow football and sporting stories.</p>
+</div>
+
+<div class="card" id="technology">
+<h3>Technology</h3>
+<p>Discover digital innovations.</p>
+</div>
+
+<div class="card" id="business">
+<h3>Business</h3>
+<p>Explore business developments.</p>
+</div>
+</div>
+
+<section class="latest">
+<h2>Latest Stories</h2>
+<div class="stories">
+<section class="latest"
+    {% if stories %}
+
+        {% for story in stories %}
+            <article class="story">
+                {% if story.image %}
+                    <img src="{{ story.image }}" alt="News image" class="story-image"
+                {% endif %}
+                <h3>
+                    <a href="{{ story.link }}" target="_blank">
+                        {{ story.title }}
+                    </a>
+                </h3>
+                </p> {{ story.summary }}</p>
+                <p>{{ story.published }}</p>
+                <a href="{{ story.link }}" target="_blank">
+                    Read More
+                    </a>
+            </article>         
+
+
+{% endfor %}
+
+{% else %}
+
+<p>No news stories available right now.</p>
+
+{% endif %}
+
+</div>
+
+</section>
+</main>
+<section class="about" id="about">
+    <h2>About Ghana Trending Hub</h2>
+    <p>
+        Ghana Trending Hub is your daily source for the latest news,
+        trending stories and updates from Ghana and around the world.
+        We cover politics, sports, entertainment, technology and business.
+    </p>
+</section>
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions, suggestions or news tips?</p>
+    <p>We would love to hear from you.</p>
+    <p>Email: contact@ghanatrendinghub.com</p>
+</section>
+<footer>
+<p>© 2026 Ghana Trending Hub. All Rights Reserved.</p>
+<p>Made in Ghana 🇬🇭</p>
+</footer>
+
+</body>
+</html>
+
